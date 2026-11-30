@@ -1,35 +1,63 @@
 # Ex01 Django ORM Web Application
-## Date:
 
-## AIM
-To develop a Django application to store and retrieve data from a Car Inventory Database using Object Relational Mapping(ORM).
+## Aim
 
-## ENTITY RELATIONSHIP DIAGRAM
+Develop a Django application to store and retrieve car inventory data using the
+Django Object Relational Mapper (ORM).
 
+## Project details
 
+- Django project: `car_inventory`
+- Django app: `cars`
+- Database: SQLite (`db.sqlite3`)
+- Model: `Car` — make, model, year, color, price, quantity, and creation time
+- Templates: `templates/` (shared base template and car inventory pages)
 
-## DESIGN STEPS
+## Setup
 
-### STEP 1:
-Clone the problem from GitHub
+Run these commands from the `ORM` project directory.
 
-### STEP 2:
-Create a new app in Django project
+### macOS / Linux
 
-### STEP 3:
-Enter the code for admin.py and models.py
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-### STEP 4:
-Execute Django admin and create details for 10 books
+### Windows PowerShell
 
-## PROGRAM
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
+## Database and server
 
+Create and apply the database migrations, then start Django's development
+server:
 
-## OUTPUT
+```bash
+python manage.py makemigrations cars
+python manage.py migrate
+python manage.py runserver
+```
 
+Open <http://127.0.0.1:8000/> to view and add cars. To manage inventory in the
+Django admin, create an admin account with `python manage.py createsuperuser`
+and visit <http://127.0.0.1:8000/admin/>.
 
+For deployment, set `DJANGO_SECRET_KEY` to a secure secret in the environment.
+The built-in development key is not suitable for production.
 
+Run the application tests with:
 
-## RESULT
-Thus the program for creating car inventory database database using ORM hass been executed successfully
+```bash
+python manage.py test cars
+```
+
+## Result
+
+Car inventory records can be created through the web form or Django admin and
+retrieved from the database on the inventory page.
