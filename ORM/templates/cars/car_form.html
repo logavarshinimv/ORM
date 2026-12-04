@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Add a car | Car Inventory{% endblock %}
+
+{% block content %}
+    <h1>Add a car</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Save car</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,9 @@
+from django.contrib import admin
+from .models import Car
+
+
+@admin.register(Car)
+class CarAdmin(admin.ModelAdmin):
+    list_display = ('make', 'model', 'year', 'color', 'price', 'quantity')
+    list_filter = ('make', 'year', 'color')
+    search_fields = ('make', 'model', 'color')
