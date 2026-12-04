@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Car Inventory{% endblock %}
+
+{% block content %}
+    <h1>Car Inventory</h1>
+    {% if cars %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Car</th>
+                    <th>Color</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in cars %}
+                    <tr>
+                        <td>{{ car.year }} {{ car.make }} {{ car.model }}</td>
+                        <td>{{ car.color }}</td>
+                        <td>${{ car.price }}</td>
+                        <td>{{ car.quantity }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No cars have been added yet.</p>
+        <p><a href="{% url 'cars:car_add' %}">Add the first car</a> to get started.</p>
+    {% endif %}
+{% endblock %}
